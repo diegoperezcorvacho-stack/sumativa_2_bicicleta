@@ -1,0 +1,63 @@
+<div class="container">
+  <h2>Registrar Bicicleta</h2>
+
+  <!-- Botón para volver al inicio -->
+  <div class="acciones-inicio">
+    <button type="button" routerLink="/" class="btn-volver">Volver al inicio</button>
+  </div>
+
+  <form [formGroup]="bicicletaForm" (ngSubmit)="registrarBicicleta()" class="formulario">
+
+    <!-- RUT -->
+    <div class="campo">
+      <label for="rut">RUT:</label>
+      <input id="rut" type="text" formControlName="rut" placeholder="Ej: 12345678-9" />
+      <div class="error" *ngIf="bicicletaForm.controls['rut'].invalid && bicicletaForm.controls['rut'].touched">
+        ⚠️ El RUT es obligatorio
+      </div>
+    </div>
+
+    <!-- MARCA -->
+    <div class="campo">
+      <label for="marca">Marca:</label>
+      <input id="marca" type="text" formControlName="marca" placeholder="Ej: Trek" />
+      <div class="error" *ngIf="bicicletaForm.controls['marca'].invalid && bicicletaForm.controls['marca'].touched">
+        ⚠️ La marca es obligatoria
+      </div>
+    </div>
+
+    <!-- MODELO -->
+    <div class="campo">
+      <label for="modelo">Modelo:</label>
+      <input id="modelo" type="text" formControlName="modelo" placeholder="Ej: FX 2 Disc" />
+      <div class="error" *ngIf="bicicletaForm.controls['modelo'].invalid && bicicletaForm.controls['modelo'].touched">
+        ⚠️ El modelo es obligatorio
+      </div>
+    </div>
+
+    <!-- COLOR -->
+    <div class="campo">
+      <label for="color">Color:</label>
+      <input id="color" type="text" formControlName="color" placeholder="Ej: Rojo" />
+    </div>
+
+    <!-- ESTACIONAMIENTO -->
+    <div class="campo">
+      <label for="estacionamiento">Estacionamiento:</label>
+      <input id="estacionamiento" type="text" formControlName="estacionamiento" placeholder="Ej: E1" />
+      <div class="error" *ngIf="bicicletaForm.controls['estacionamiento'].invalid && bicicletaForm.controls['estacionamiento'].touched">
+        ⚠️ El estacionamiento es obligatorio
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="acciones">
+      <button type="submit" [disabled]="bicicletaForm.invalid">Registrar</button>
+      <button type="button" (click)="bicicletaForm.reset()">Limpiar</button>
+    </div>
+
+  </form>
+
+  <!-- MENSAJE -->
+  <div *ngIf="mensaje" class="mensaje">{{ mensaje }}</div>
+</div>
